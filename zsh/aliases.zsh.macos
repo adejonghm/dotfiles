@@ -27,7 +27,7 @@ alias wireless='ifconfig en1'
 alias zaliases='nvim ~/.zsh/aliases.zsh'
 alias zconfig='nvim ~/.zshrc'
 alias zrestar='source ~/.zshrc'
-alias zgostty.config='nv ~/Library/Application\ Support/com.mitchellh.ghostty/config.ghostty'
+alias zghostty.config='nv ~/Library/Application\ Support/com.mitchellh.ghostty/config.ghostty'
 
 
 #### Deprecated ####
