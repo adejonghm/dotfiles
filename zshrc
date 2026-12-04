@@ -32,9 +32,13 @@ export TF_VAR_AWS_SECRET_ACCESS_KEY=
 export GMAIL_USERNAME=""
 export GMAIL_PASSWORD=""
 
+export GITLAB_API_READER_TOKEN=""
+export GITLAB_API_WRITER_TOKEN=""
+
 export LANG=en_US.UTF-8
 export MANPATH="/usr/local/man:$MANPATH"
-export PATH=$HOME/.local/bin:$PATH
+export PATH=~/.local/bin:$PATH
+export PATH="/Library/TeX/texbin:$PATH"
 export UPDATE_ZSH_DAYS=15
 export ZSH="$HOME/.oh-my-zsh"
 
@@ -75,7 +79,25 @@ zstyle ':autocomplete:tab:*' completion cycle
 # ===   Plugins    ===
 # ====================
 plugins=(
-    bgnotify colored-man-pages colorize dircycle dnf docker extract fzf git gitignore jump kubectl kube-ps1 python sudo systemd terraform web-search zsh-autosuggestions zsh-syntax-highlighting
+    bgnotify
+    colored-man-pages
+    colorize dircycle
+    dnf
+    docker
+    extract
+    fzf
+    git
+    gitignore
+    jump
+    kubectl
+    kube-ps1
+    python
+    sudo
+    systemd
+    terraform
+    web-search
+    zsh-autosuggestions
+    zsh-syntax-highlighting
 )
 
 
@@ -104,30 +126,38 @@ fi
 source "$HOME/.fzf/shell/key-bindings.zsh"
 
 
-# ================================
-# ===   Other Configurations   ===
-# ================================
-# Enable kubectl auto-completion
+# =========================
+# ===   KUBECTL & K9S   ===
+# =========================
+export KUBE_EDITOR=nvim
+export TERM=xterm-256color
 source <(kubectl completion zsh)
+
+
+# ================
+# ===   NVIM   ===
+# ================
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+
+# ==================
+# ===   DOCKER   ===
+# ==================
+fpath=(~/.docker/completions $fpath)
+autoload -Uz compinit
+compinit
 
 
 # ========================
 # ===   Ruby Version   ===
 # ========================
-source /opt/homebrew/opt/chruby/share/chruby/chruby.sh
-source /opt/homebrew/opt/chruby/share/chruby/auto.sh
-chruby ruby-3.3.0
-
-
-# ===========================
-# ===   Starship Prompt   ===
-# ===========================
-#[[ -f ~/.zsh/starship.zsh ]] && source ~/.zsh/starship.zsh
-#eval "$(starship init zsh)"
-
+#source /opt/homebrew/opt/chruby/share/chruby/chruby.sh
+#source /opt/homebrew/opt/chruby/share/chruby/auto.sh
+#chruby ruby-3.3.0
 
 # ====================
 # ===   OCI-CLI    ===
 # ====================
 # [[ -e "~/.local/lib/oracle-cli/lib/python3.11/site-packages/oci_cli/bin/oci_autocomplete.sh" ]] && source "~/.local/lib/oracle-cli/lib/python3.11/site-packages/oci_cli/bin/oci_autocomplete.sh"
-
