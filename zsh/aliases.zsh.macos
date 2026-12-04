@@ -1,26 +1,33 @@
 #******************#
 #  SYSTEM ALIASES  #
 #******************#
-alias c='clear'
 alias gz-pack='tar -czvf'	                # [..archivo a crear..] [..origen de la carpeta..]
 alias gz-view='tar -ztvf'	                # [..archivo a listar *.tar.gz]
 alias hist='history | grep'
 alias j='jump'
-alias lz='eza --icons --group-directories-first'
-alias lza='lz -a'
-alias lzd='lz -D'
-alias lzl='lz -gl --git'
-alias lzpyenv='lz ~/.local/share/virtualenvs/'
+alias lx='eza --icons --group-directories-first'
+alias lxa='eza --icons --group-directories-first -a'
+alias lxd='eza --icons --group-directories-first -D'
+alias lxl='eza --icons --group-directories-first -gl --git'
+alias lxpy='lxl ~/.local/share/virtualenvs/'
+alias lzd='lazydocker'
+alias lzg='lazygit'
+alias nv='nvim'
+alias pip='pip3'
 alias process='ps aux | grep'
-alias py-blog='cd /Users/adejongh/Workspaces/virtualEnvs/ByteMaze && pipenv shell'
-alias py-udemy='cd /Users/adejongh/Workspaces/virtualEnvs/Ud-Python && pipenv shell'
+alias py-blog='cd ~/Workspaces/virtualEnvs/ByteMaze && pipenv shell'
+alias py-business='cd ~/Workspaces/virtualEnvs/Business/ && pipenv shell'
+alias py-udemy='cd ~/Workspaces/virtualEnvs/Ud-Python && pipenv shell'
+alias sub-export='export ARM_SUBSCRIPTION_ID=90846da9-0951-466e-84b3-9710e96b38e4'
 alias sub-export='export ARM_SUBSCRIPTION_ID=90846da9-0951-466e-84b3-9710e96b38e4'
 alias terra-project='touch backend.tf provider.tf terraform.tfvars variables.tf'
-alias vim='nvim'
+alias upd='brew update && brew outdated'
+alias upg='brew upgrade && brew cleanup'
 alias wireless='ifconfig en1'
-alias zaliases='vim ~/.zsh/aliases.zsh'
-alias zconfig='vim ~/.zshrc'
+alias zaliases='nvim ~/.zsh/aliases.zsh'
+alias zconfig='nvim ~/.zshrc'
 alias zrestar='source ~/.zshrc'
+alias zgostty.config='nv ~/Library/Application\ Support/com.mitchellh.ghostty/config.ghostty'
 
 
 #### Deprecated ####
